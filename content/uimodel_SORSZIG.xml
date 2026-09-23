@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<WebUIModel csempeMod="MENU" id="SORSZIG" info="Sorszámtartomány igénylő lap a nyugta- és számlanyomtatványok nyomdai úton történő előállításához, valamint a tartós adathordozó végleges hozzáférhetetlenné tételéhez szükséges adattörlő kódhoz" mainDocumentId="SORSZIG" major="9" minor="0" mukodesiMod="NORMAL" name="SORSZIG" templateType="single" tipus="KERELEM" webDefaultLength="4" webInfo="Sorszámtartomány igénylő lap a nyugta- és számlanyomtatványok nyomdai úton történő előállításához, valamint a tartós adathordozó végleges hozzáférhetetlenné tételéhez szükséges adattörlő kódhoz" webName="SORSZIG" webOnell="false">
+    <Form id="SORSZIG" name="SORSZIG" webDefaultLength="4" webInfo="Sorszámtartomány igénylő lap a nyugta- és számlanyomtatványok nyomdai úton történő előállításához, valamint a tartós adathordozó végleges hozzáférhetetlenné tételéhez szükséges adattörlő kódhoz" webName="SORSZIG">
+        <Assistants>
+            <AssistantItem id="ROOT_ASSISTANTITEM" leaf="false" name="Mezők hozzáadása" pos="0"/>
+            <TileAssistants/>
+        </Assistants>
+        <Attachements>
+            <ATCSIZES size="0MB" sum_size="0MB" rsize="2147483647" rsum_size="2147483647"/>
+        </Attachements>
+        <FieldGroup defaultGroup="true" index="0" maxCount="0" toggleSwitch="false" type="SIMPLE" visualType="open" fgroupType="NORMAL" id="120008" name="SORSZIG" wId="FG1">
+            <Fid>0A0001C001A</Fid>
+            <Fid>0A0001C005A</Fid>
+            <Fid>0A0001C002A</Fid>
+            <Fid>0A0001C003A</Fid>
+            <Fid>0A0001C004A</Fid>
+            <Fid>0A0001D50000A</Fid>
+            <Fid>0A0001D0001AA</Fid>
+            <Fid>0A0001D0002AA</Fid>
+            <Fid>0A0001D0003AA</Fid>
+            <Fid>0A0001D0004AA</Fid>
+            <Fid>0A0001D50001A</Fid>
+            <Fid>0A0001D50002A</Fid>
+            <Layout help="S_6.html" label="Adózó adatai" type="SUBTITLE" wId="FG1_ST1">
+                <Layout grid="4" longLabel="false" type="VERTICAL" wId="FG1_ST1_V1">
+                    <Field id="0A0001C001A" label="Adószám" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="TEXT" vid="adószám" webLength="4" wId="FG1_ST1_V1_F1" calculated="false" default="false" help="D_31426.html" irids="3" mask="########-#-##" maxLength="13" metaType="1"/>
+                </Layout>
+                <Layout type="GROUP" wId="FG1_ST1_G2">
+                    <Layout type="INLINE" wId="FG1_ST1_G2_I1">
+                        <Layout fixGrid="false" grid="12" type="INLINE_GROUP" wId="FG1_ST1_G2_I1_IG1">
+                            <Field id="0A0001C005A" label="Név" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="TEXT" vid="adózó_név" webLength="12" wId="FG1_ST1_G2_I1_IG1_F1" calculated="false" default="false" help="D_31436.html" irids="8" maxLength="80" metaType="1"/>
+                        </Layout>
+                    </Layout>
+                </Layout>
+                <Layout type="GROUP" wId="FG1_ST1_G3">
+                    <Layout type="INLINE" wId="FG1_ST1_G3_I1">
+                        <Layout fixGrid="false" grid="4" type="INLINE_GROUP" wId="FG1_ST1_G3_I1_IG1">
+                            <Field id="0A0001C002A" label="Titulus" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="COMBOBOX" vid="titulus" webLength="4" wId="FG1_ST1_G3_I1_IG1_F1" calculated="false" default="false" dynList="false" help="D_31432.html" irids="8" matrixDelimiter="=" matrixFieldColNum="1" matrixFieldList="1,2" matrixId="egyseges_titulus" maxLength="20" metaType="1" validation="false"/>
+                        </Layout>
+                        <Layout fixGrid="false" grid="7" type="INLINE_GROUP" wId="FG1_ST1_G3_I1_IG2">
+                            <Field id="0A0001C003A" label="Családi név" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="TEXT" vid="családi_név" webLength="7" wId="FG1_ST1_G3_I1_IG2_F1" calculated="false" default="false" help="D_31433.html" irids="8" maxLength="40" metaType="1"/>
+                        </Layout>
+                        <Layout fixGrid="false" grid="7" type="INLINE_GROUP" wId="FG1_ST1_G3_I1_IG3">
+                            <Field id="0A0001C004A" label="Utónév" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="TEXT" vid="utónév" webLength="7" wId="FG1_ST1_G3_I1_IG3_F1" calculated="false" default="false" help="D_31434.html" irids="8" maxLength="40" metaType="1"/>
+                        </Layout>
+                    </Layout>
+                </Layout>
+            </Layout>
+            <Layout help="S_87.html" label="KÉRELEM BENYÚJTÁSÁNAK CÉLJA" type="TITLE" wId="FG1_T2">
+                <Layout grid="1" longLabel="true" type="VERTICAL" wId="FG1_T2_V1">
+                    <Field ariaText="KÉRELEM BENYÚJTÁSÁNAK CÉLJA" id="0A0001D50000A" label="" labelGrid="1" mandatory="false" readonly="false" searcher="false" type="COMBOBOX" vid="[SORSZIG]A40" webLength="1" wId="FG1_T2_V1_F1" calculated="false" default="false" dynList="false" irids="1" mask="##" maxLength="2" metaType="1" validation="true" valuesListIndex="1"/>
+                </Layout>
+            </Layout>
+            <Layout help="S_53.html" label="IGÉNYELT NYOMTATVÁNY SORSZÁM MENNYISÉGEK" type="SUBTITLE" wId="FG1_ST3">
+                <Layout grid="4" longLabel="false" type="VERTICAL" wId="FG1_ST3_V1">
+                    <Field id="0A0001D0001AA" label="Nyugta darabszám (számmal)" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="TEXT" vid="[SORSZIG]A1" webLength="4" wId="FG1_ST3_V1_F1" calculated="false" default="false" help="D_31469.html" irids="3" maxLength="9" metaType="2"/>
+                </Layout>
+                <Layout grid="4" longLabel="false" type="VERTICAL" wId="FG1_ST3_V2">
+                    <Field id="0A0001D0002AA" label="Számla darabszám (számmal)" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="TEXT" vid="[SORSZIG]A2" webLength="4" wId="FG1_ST3_V2_F1" calculated="false" default="false" help="D_31472.html" irids="3" maxLength="9" metaType="2"/>
+                </Layout>
+                <Layout grid="4" longLabel="false" type="VERTICAL" wId="FG1_ST3_V3">
+                    <Field id="0A0001D0003AA" label="Egyszerűsített adattartalmú számla darabszám (számmal)" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="TEXT" vid="[SORSZIG]A3" webLength="4" wId="FG1_ST3_V3_F1" calculated="false" default="false" help="D_31478.html" irids="3" maxLength="9" metaType="2"/>
+                </Layout>
+                <Layout grid="4" longLabel="false" type="VERTICAL" wId="FG1_ST3_V4">
+                    <Field id="0A0001D0004AA" label="Számla-leporelló, számla-garnitúra darabszám (számmal)" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="TEXT" vid="[SORSZIG]A4" webLength="4" wId="FG1_ST3_V4_F1" calculated="false" default="false" help="D_31475.html" irids="3" maxLength="9" metaType="2"/>
+                </Layout>
+            </Layout>
+            <Layout help="S_86.html" label="IGÉNYELT ADATTÖRLŐ KÓD MENNYISÉG" type="SUBTITLE" wId="FG1_ST4">
+                <Layout grid="4" longLabel="false" type="VERTICAL" wId="FG1_ST4_V1">
+                    <Field id="0A0001D50001A" label="Adattörlő kód darabszám (számmal)" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="TEXT" vid="[SORSZIG]A41" webLength="4" wId="FG1_ST4_V1_F1" calculated="false" default="false" help="D_31491.html" irids="3" maxLength="9" metaType="2"/>
+                </Layout>
+            </Layout>
+            <Layout help="S_90.html" label="IGÉNYELT ADATTÖRLŐ KÓD ÁTADÁSÁRÓL NYILATKOZAT" type="SUBTITLE" wId="FG1_ST5">
+                <Layout grid="1" longLabel="true" type="VERTICAL" wId="FG1_ST5_V1">
+                    <Field id="0A0001D50002A" label="A 726/2020. (XII.31.) Korm. rendelet 8. § (8) bekezdése szerinti nyilatkozat" labelGrid="8" labelPosition="TOP" mandatory="false" readonly="false" searcher="false" type="COMBOBOX" vid="[SORSZIG]A45" webLength="1" wId="FG1_ST5_V1_F1" calculated="false" default="false" dynList="false" irids="1" mask="##" maxLength="2" metaType="1" validation="true" valuesListIndex="2"/>
+                </Layout>
+            </Layout>
+        </FieldGroup>
+        <InputRule irid="1" irule="[A-Z]"/>
+        <InputRule irid="2" irule="[0-9,.]"/>
+        <InputRule irid="3" irule="[0-9]"/>
+        <InputRule irid="4" irule="[0-9+\-,.]"/>
+        <InputRule irid="5" irule="[A-Z0-9]"/>
+        <InputRule irid="6" irule="[A-ZÁÉÍÓÖŐÚÜŰ]"/>
+        <InputRule irid="7" irule="[^0-9]"/>
+        <InputRule irid="8" irule="[\x20-\uFFFF]"/>
+        <InputRule irid="9" irule="[ X]"/>
+        <InputRule irid="10" irule="[0-9+-]"/>
+        <Matrix name="egyseges_titulus">
+            <Value>Dr.=Doktor</Value>
+            <Value>Dr.Dr.=Doktor Doktor</Value>
+            <Value>Id.=Idősb</Value>
+            <Value>Id.Dr.=Idősb. Doktor</Value>
+            <Value>Ifj.=Ifjabb</Value>
+            <Value>Ifj.Dr.=Ifjabb Doktor</Value>
+            <Value>Özv.=Özvegy</Value>
+            <Value>Özv.Dr.=Özvegy Doktor</Value>
+            <Value>Prof.=Professzor</Value>
+            <Value>Dr.Pr.=Doktor Professzor</Value>
+            <Value>Pr.Dr.=Professzor Doktor</Value>
+            <Value>Dr.Habil.=Habilitált Doktor</Value>
+        </Matrix>
+        <Menu>
+            <MenuItem id="ROOT_MENUITEM" leaf="false" name="Mezők hozzáadása" pos="0" wizard="false">
+                <MenuItem id="120001" leaf="true" name="Sorszámtartomány igénylő lap a nyugta- és számlanyomtatványok nyomdai úton történő előállításához, valamint a tartós adathordozó végleges hozzáférhetetlenné tételéhez szükséges adattörlő kódhoz" parentId="ROOT_MENUITEM" pos="1" type="CSEMPE" wizard="false">
+                    <FieldGroupId>120008</FieldGroupId>
+                </MenuItem>
+            </MenuItem>
+            <TileMenus>
+                <TileMenuItem id="120001"/>
+            </TileMenus>
+        </Menu>
+        <Message id="1" msgLevel="fatalerror">
+            <CalcId>16826</CalcId>
+            <Msg>Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "S= Sorszámtartomány igénylés" értéket választotta, akkor az IGÉNYELT NYOMTATVÁNY SORSZÁM MENNYISÉGEK mezőcsoporthoz tartozó mezők közül legalább az egyik nyomtatvány-típusnál  ki kell tölteni az igényelt darabszámot!   (Hibakód=&lt;M025&gt;)</Msg>
+        </Message>
+        <Message id="2" msgLevel="fatalerror">
+            <CalcId>16853</CalcId>
+            <Msg>Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "AT= Adattörlő kód igénylés" értéket választotta, akkor az IGÉNYELT ADATTÖRLŐ KÓD MENNYISÉG mezőcsoporthoz tartozó mezőbe  ki kell tölteni az igényelt darabszámot. (Hibakód=&lt;M041&gt;)</Msg>
+        </Message>
+        <Message id="3" msgLevel="fatalerror">
+            <CalcId>16854</CalcId>
+            <Msg>Legfeljebb 100.000 darab adattörlő kód igényelhető. (Hibakód=&lt;M042&gt;)</Msg>
+        </Message>
+        <Message id="4" msgLevel="fatalerror">
+            <CalcId>16875</CalcId>
+            <Msg>Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "AT= Adattörlő kód igénylés" érték kerül kiválasztásra, akkor az IGÉNYELT ADATTÖRLŐ KÓD ÁTADÁSÁRÓL NYILATKOZAT mezőcsoporthoz tartozó mezőben a legördülő értéklistából választani kell az "igen" vagy "nem" értéket. (Hibakód=&lt;M046&gt;)</Msg>
+        </Message>
+        <Message id="5" msgLevel="error">
+            <CalcId>16822</CalcId>
+            <Msg>[Nyomtatvány] Kérem, adja meg a 17/R bizonylat vonalkódját/vonalkódjait, amennyiben történt részutalás, ellenkező esetben ne töltse ki a Részutalás mezőt! A 17/R vonalkód mezőket oszlop folytonosan kell kitölteni. Egy vonalkód csak egyszer szerepelhet. (Hibakód=&lt;490806/z019&gt;)</Msg>
+        </Message>
+        <Message id="6" msgLevel="error">
+            <CalcId>16823</CalcId>
+            <Msg>[Nyomtatvány] A 17/R vonalkódja(i) mezőt csak részutalás esetén lehet kitölteni, ennek megtörténtét jelölje a Részutalás mezőben! Ha nem történt részutalás, akkor a mezőket hagyja üresen!  (Hibakód=&lt;490807/z020&gt;)</Msg>
+        </Message>
+        <Message id="7" msgLevel="error">
+            <CalcId>16824</CalcId>
+            <Msg>[Nyomtatvány] [REVIZORI] Az RDAT lapon a Felszámolás jellege mező csak F3 kódú bevallás esetében tölthető ki!  (Hibakód=&lt;490808/z021&gt;)</Msg>
+        </Message>
+        <Message id="8" msgLevel="error">
+            <CalcId>16825</CalcId>
+            <Msg>[Nyomtatvány] [REVIZORI] Az RDAT lapon a Felszámolás jellege mezőt F3 kódú bevallás esetében kötelező kitölteni!  (Hibakód=&lt;490809/z022&gt;)</Msg>
+        </Message>
+        <Message id="9" msgLevel="error">
+            <CalcId>16840</CalcId>
+            <Msg>[Nyomtatvány] Futtassa a számított mezők újraszámítását! (Hibakód=&lt;1000322/w010&gt;)</Msg>
+        </Message>
+        <Message id="10" msgLevel="error">
+            <CalcId>100001</CalcId>
+            <CalcId>100002</CalcId>
+            <CalcId>100003</CalcId>
+            <Msg>[Nyomtatvány] Verziokontroll=1</Msg>
+        </Message>
+        <Message id="11" msgLevel="error">
+            <CalcId>16855</CalcId>
+            <CalcId>16856</CalcId>
+            <CalcId>16857</CalcId>
+            <CalcId>16858</CalcId>
+            <CalcId>16859</CalcId>
+            <CalcId>16860</CalcId>
+            <CalcId>16861</CalcId>
+            <CalcId>16862</CalcId>
+            <CalcId>16863</CalcId>
+            <CalcId>16864</CalcId>
+            <CalcId>16865</CalcId>
+            <CalcId>16866</CalcId>
+            <CalcId>16867</CalcId>
+            <CalcId>16868</CalcId>
+            <CalcId>16869</CalcId>
+            <CalcId>16870</CalcId>
+            <CalcId>16871</CalcId>
+            <CalcId>16872</CalcId>
+            <CalcId>16873</CalcId>
+            <CalcId>16874</CalcId>
+            <Msg>Nyomtatvány betöltésekor automatikusan üríteni kell a székhely cím, a levelezési cím és az ügyintéző adatokat. (Hibakód=&lt;M044&gt;)</Msg>
+        </Message>
+        <Message id="12" msgLevel="fatalerror">
+            <CalcId>16758</CalcId>
+            <Msg>Az adószám kitöltése kötelező! (Hibakód=&lt;907866/M001&gt;)</Msg>
+        </Message>
+        <Message id="13" msgLevel="error">
+            <CalcId>16839</CalcId>
+            <Msg>Hibás az adószám a főlapon. (Hibakód=&lt;909445/M037&gt;)</Msg>
+        </Message>
+        <Message id="14" msgLevel="error">
+            <CalcId>16763</CalcId>
+            <CalcId>16762</CalcId>
+            <CalcId>16764</CalcId>
+            <Msg>Az adózó / magánszemély titulusa, családi neve és utóneve nem magánszemély esetén nem tölthető ki. (Hibakód=&lt;907868/M003&gt;)</Msg>
+        </Message>
+        <Message id="15" msgLevel="error">
+            <CalcId>16761</CalcId>
+            <CalcId>16776</CalcId>
+            <Msg>Egyéni vállalkozó esetén az adózó családi és utóneve rovat kötelezően kitöltendő! (Hibakód=&lt;907867/M002&gt;)</Msg>
+        </Message>
+        <Message id="16" msgLevel="error">
+            <CalcId>16765</CalcId>
+            <CalcId>16766</CalcId>
+            <Msg>A titulus mező kitöltése esetén az adózó családi és utónevét is ki kell tölteni. (Hibakód=&lt;907869/M004&gt;)</Msg>
+        </Message>
+        <Message id="17" msgLevel="error">
+            <CalcId>16767</CalcId>
+            <Msg>Az adózó/egyéni vállalkozó vagy az adózó nevének megadása kötelező. (Hibakód=&lt;907870/M005&gt;)</Msg>
+        </Message>
+        <Message id="18" msgLevel="error">
+            <CalcId>16768</CalcId>
+            <Msg>Az adózó neve nem kezdődhet szóközzel, nem lehet rövidebb 5 karakternél, és betűkből kell állnia. (Hibakód=&lt;907871/M006&gt;)</Msg>
+        </Message>
+        <Message id="19" msgLevel="error">
+            <CalcId>16769</CalcId>
+            <Msg>Egyéni vállalkozó esetén az adózó titulusa, családi és utóneve az adózó neve mezőbe automatikusan beírásra kerül. (Hibakód=&lt;910141/M007&gt;)</Msg>
+        </Message>
+        <Message id="20" msgLevel="fatalerror">
+            <CalcId>16846</CalcId>
+            <Msg>Kérem a megadott lehetőségekből válassza ki, hogy mit szeretne igényelni! (Hibakód=&lt;M038&gt;)</Msg>
+        </Message>
+        <Message id="21" msgLevel="fatalerror">
+            <CalcId>16876</CalcId>
+            <CalcId>16877</CalcId>
+            <Msg>Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "AT= ADATTÖRLŐ KÓD igénylés" értéket választotta, akkor csak az "IGÉNYELT ADATTÖRLŐ KÓD MENNYISÉG" és az "IGÉNYELT ADATTÖRLŐ KÓD ÁTADÁSÁRÓL NYILATKOZAT"mezőcsoporthoz tartozó mező tölthető ki.  (Hibakód=&lt;M045&gt;)</Msg>
+        </Message>
+        <Message id="22" msgLevel="fatalerror">
+            <CalcId>16878</CalcId>
+            <CalcId>16879</CalcId>
+            <CalcId>16880</CalcId>
+            <CalcId>16881</CalcId>
+            <Msg>Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "S= Sorszámtartomány igénylés" értéket választotta, akkor csak az IGÉNYELT NYOMTATVÁNY SORSZÁM MENNYISÉGEK mezőcsoporthoz tartozó mezők tölthetőek ki. (Hibakód=&lt;M047&gt;)</Msg>
+        </Message>
+        <SearchFieldGroupId>120008</SearchFieldGroupId>
+        <ValuesList id="74101" index="1">
+            <List>S=Sorszámtartomány igénylés</List>
+            <List>AT=Adattörlő kód igénylés</List>
+            <Value>S</Value>
+            <Value>AT</Value>
+        </ValuesList>
+        <ValuesList id="-1203541369" index="2">
+            <List>I=Igen</List>
+            <List>N=Nem</List>
+            <Value>I</Value>
+            <Value>N</Value>
+        </ValuesList>
+    </Form>
+</WebUIModel>

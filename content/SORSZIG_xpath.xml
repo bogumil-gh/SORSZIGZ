@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DocumentRules documentId="SORSZIG" xmlns="https://soap.api.nav.gov.hu/definitions/model/2.0/documentRules/1.0.0" version="9.0">
+    <Form formId="SORSZIG">
+        <Elem name="Field_0A0001D50000A" type="FIELD">
+            <Rules>
+                <Rule ruleId="16846">
+                    <Xpath>let $nodes := //Block_120001,   $chainPos := position(), $invalidNodes :=  if (empty($nodes)) then  if((boolean((if(empty(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) or string(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else //Block_120001/FieldGroup_120008/Field_0A0001D50000A/text())))) then () else map{ 'path':concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D50000A')} else  for $i in 1 to count($nodes)  return if (not( (boolean((if(empty(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) or string(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else //Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()))))) then map{ 'path': (if($nodes[$i]/FieldGroup_120008/Field_0A0001D50000A) then fn:path($nodes[$i]/FieldGroup_120008/Field_0A0001D50000A) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D50000A')) } else ()  return  (  for $n in $invalidNodes  return map{  'path': $n?path , 'severity':'CRITICAL', 'ruleId':'16846', 'errorCode':'M038', 'fieldId':'Field_0A0001D50000A', 'message':'Kérem a megadott lehetőségekből válassza ki, hogy mit szeretne igényelni! (Hibakód=M038)' }  )</Xpath>
+                    <RuleType>VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+            </Rules>
+        </Elem>
+        <Elem name="Field_form" type="FORM">
+            <Rules>
+                <Rule ruleId="16826">
+                    <Xpath>let $maxPageNum_SORSZIG := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))) return ( for $idx in 1 to 1  return (let $checkResult := ( (not((( lower-case(string((if(empty(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) or string(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else //Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()))))=('s' )))) or ( ((if(empty(count(((//Block_120001/FieldGroup_120008/Field_0A0001D0001AA/text()), (//Block_120001/FieldGroup_120008/Field_0A0001D0002AA/text()) , (//Block_120001/FieldGroup_120008/Field_0A0001D0003AA/text()) , (//Block_120001/FieldGroup_120008/Field_0A0001D0004AA/text()) )))) then 0 else number(count(((//Block_120001/FieldGroup_120008/Field_0A0001D0001AA/text()), (//Block_120001/FieldGroup_120008/Field_0A0001D0002AA/text()) , (//Block_120001/FieldGroup_120008/Field_0A0001D0003AA/text()) , (//Block_120001/FieldGroup_120008/Field_0A0001D0004AA/text()) )))) &gt; (if(empty(0)) then 0 else number(0)))))return  if(empty($checkResult) or $checkResult) then nil else map{'path':'','ruleId':'16826','severity':'CRITICAL','errorCode':'M025','fieldId':'Field_form','message':'Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "S= Sorszámtartomány igénylés" értéket választotta, akkor az IGÉNYELT NYOMTATVÁNY SORSZÁM MENNYISÉGEK mezőcsoporthoz tartozó mezők közül legalább az egyik nyomtatvány-típusnál  ki kell tölteni az igényelt darabszámot!   (Hibakód=M025)'}))</Xpath>
+                    <RuleType>VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16853">
+                    <Xpath>let $maxPageNum_SORSZIG := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))) return ( for $idx in 1 to 1  return (let $checkResult := ( (not((( lower-case(string((if(empty(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) or string(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else //Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' )))) or (boolean(xs:decimal(//Block_120001/FieldGroup_120008/Field_0A0001D50001A/text()))))return  if(empty($checkResult) or $checkResult) then nil else map{'path':'','ruleId':'16853','severity':'CRITICAL','errorCode':'M041','fieldId':'Field_form','message':'Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "AT= Adattörlő kód igénylés" értéket választotta, akkor az IGÉNYELT ADATTÖRLŐ KÓD MENNYISÉG mezőcsoporthoz tartozó mezőbe  ki kell tölteni az igényelt darabszámot. (Hibakód=M041)'}))</Xpath>
+                    <RuleType>VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16854">
+                    <Xpath>let $maxPageNum_SORSZIG := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))) return ( for $idx in 1 to 1  return (let $checkResult := ( ((if(empty(//Block_120001/FieldGroup_120008/Field_0A0001D50001A/text())) then 0 else number(number(xs:decimal(//Block_120001/FieldGroup_120008/Field_0A0001D50001A/text())))) &lt;= (if(empty(100000)) then 0 else number(number(100000)))))return  if(empty($checkResult) or $checkResult) then nil else map{'path':'','ruleId':'16854','severity':'CRITICAL','errorCode':'M042','fieldId':'Field_form','message':'Legfeljebb 100.000 darab adattörlő kód igényelhető. (Hibakód=M042)'}))</Xpath>
+                    <RuleType>VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16875">
+                    <Xpath>let $maxPageNum_SORSZIG := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))) return ( for $idx in 1 to 1  return (let $checkResult := ( (not((( lower-case(string((if(empty(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) or string(//Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else //Block_120001/FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' )))) or (boolean((if(empty(//Block_120001/FieldGroup_120008/Field_0A0001D50002A/text()) or string(//Block_120001/FieldGroup_120008/Field_0A0001D50002A/text()) = '') then '' else //Block_120001/FieldGroup_120008/Field_0A0001D50002A/text()))))return  if(empty($checkResult) or $checkResult) then nil else map{'path':'','ruleId':'16875','severity':'CRITICAL','errorCode':'M046','fieldId':'Field_form','message':'Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "AT= Adattörlő kód igénylés" érték kerül kiválasztásra, akkor az IGÉNYELT ADATTÖRLŐ KÓD ÁTADÁSÁRÓL NYILATKOZAT mezőcsoporthoz tartozó mezőben a legördülő értéklistából választani kell az "igen" vagy "nem" értéket. (Hibakód=M046)'}))</Xpath>
+                    <RuleType>VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16840">
+                    <Xpath>(let $checkResult := true()return  if(empty($checkResult) or $checkResult) then nil else map{'path':'','ruleId':'16840','severity':'ERROR','errorCode':'w010','fieldId':'Field_form','message':'[Nyomtatvány] Futtassa a számított mezők újraszámítását! (Hibakód=1000322/w010)'})</Xpath>
+                    <RuleType>VALIDITY_RULE</RuleType>
+                    <Severity>ERROR</Severity>
+                </Rule>
+            </Rules>
+        </Elem>
+        <Elem name="Field_0A0001D50002A" type="FIELD">
+            <Rules>
+                <Rule ruleId="V16877">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := ( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('s' , '' ))) then (nil) else (FieldGroup_120008/Field_0A0001D50002A/text()))) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  , $compare := (if(empty(FieldGroup_120008/Field_0A0001D50002A/text()) or string(FieldGroup_120008/Field_0A0001D50002A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50002A/text()) return (let $check := $value return if(((empty($check) or string($check) = '') and not(empty($compare) or string($compare) = '')) or ((empty($compare) or string($compare) = '') and not(empty($check) or string($check) = '')) or ((not((empty($compare)  or string($compare) = '')) and not(empty($value) or string($value) = '')) and normalize-space( $check ) != normalize-space($compare))) then map {'path': if(FieldGroup_120008/Field_0A0001D50002A) then fn:path(FieldGroup_120008/Field_0A0001D50002A) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D50002A'),'severity': 'CRITICAL','ruleId': '16877','errorCode':'M045','fieldId': 'Field_0A0001D50002A','message': 'Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "AT= ADATTÖRLŐ KÓD igénylés" értéket választotta, akkor csak az "IGÉNYELT ADATTÖRLŐ KÓD MENNYISÉG" és az "IGÉNYELT ADATTÖRLŐ KÓD ÁTADÁSÁRÓL NYILATKOZAT"mezőcsoporthoz tartozó mező tölthető ki.  (Hibakód=M045)'} else () )) return $result</Xpath>
+                    <RuleType>VALUECALC_VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16877">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := ( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('s' , '' ))) then (nil) else (FieldGroup_120008/Field_0A0001D50002A/text()))) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  return  map { 'path': if(FieldGroup_120008/Field_0A0001D50002A) then fn:path(FieldGroup_120008/Field_0A0001D50002A) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D50002A'), 'pageIndex': 0, 'value': $value } ) return $result</Xpath>
+                    <RuleType>VALUECALC_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+            </Rules>
+        </Elem>
+        <Elem name="Field_0A0001D0002AA" type="FIELD">
+            <Rules>
+                <Rule ruleId="V16879">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D0002AA/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  , $compare := (if(empty(FieldGroup_120008/Field_0A0001D0002AA/text()) or string(FieldGroup_120008/Field_0A0001D0002AA/text()) = '') then '' else number(FieldGroup_120008/Field_0A0001D0002AA/text())) return (let $check := $value return if(((empty($check) or string($check) = '') and not(empty($compare) or string($compare) = '')) or ((empty($compare) or string($compare) = '') and not(empty($check) or string($check) = '')) or ((not((empty($compare)  or string($compare) = '')) and not(empty($value) or string($value) = '')) and number( $check ) != number($compare))) then map {'path': if(FieldGroup_120008/Field_0A0001D0002AA) then fn:path(FieldGroup_120008/Field_0A0001D0002AA) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D0002AA'),'severity': 'CRITICAL','ruleId': '16879','errorCode':'M047','fieldId': 'Field_0A0001D0002AA','message': 'Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "S= Sorszámtartomány igénylés" értéket választotta, akkor csak az IGÉNYELT NYOMTATVÁNY SORSZÁM MENNYISÉGEK mezőcsoporthoz tartozó mezők tölthetőek ki. (Hibakód=M047)'} else () )) return $result</Xpath>
+                    <RuleType>VALUECALC_VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16879">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D0002AA/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  return  map { 'path': if(FieldGroup_120008/Field_0A0001D0002AA) then fn:path(FieldGroup_120008/Field_0A0001D0002AA) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D0002AA'), 'pageIndex': 0, 'value': $value } ) return $result</Xpath>
+                    <RuleType>VALUECALC_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+            </Rules>
+        </Elem>
+        <Elem name="Field_0A0001D50001A" type="FIELD">
+            <Rules>
+                <Rule ruleId="V16876">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('s' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D50001A/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  , $compare := (if(empty(FieldGroup_120008/Field_0A0001D50001A/text()) or string(FieldGroup_120008/Field_0A0001D50001A/text()) = '') then '' else number(FieldGroup_120008/Field_0A0001D50001A/text())) return (let $check := $value return if(((empty($check) or string($check) = '') and not(empty($compare) or string($compare) = '')) or ((empty($compare) or string($compare) = '') and not(empty($check) or string($check) = '')) or ((not((empty($compare)  or string($compare) = '')) and not(empty($value) or string($value) = '')) and number( $check ) != number($compare))) then map {'path': if(FieldGroup_120008/Field_0A0001D50001A) then fn:path(FieldGroup_120008/Field_0A0001D50001A) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D50001A'),'severity': 'CRITICAL','ruleId': '16876','errorCode':'M045','fieldId': 'Field_0A0001D50001A','message': 'Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "AT= ADATTÖRLŐ KÓD igénylés" értéket választotta, akkor csak az "IGÉNYELT ADATTÖRLŐ KÓD MENNYISÉG" és az "IGÉNYELT ADATTÖRLŐ KÓD ÁTADÁSÁRÓL NYILATKOZAT"mezőcsoporthoz tartozó mező tölthető ki.  (Hibakód=M045)'} else () )) return $result</Xpath>
+                    <RuleType>VALUECALC_VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16876">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('s' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D50001A/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  return  map { 'path': if(FieldGroup_120008/Field_0A0001D50001A) then fn:path(FieldGroup_120008/Field_0A0001D50001A) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D50001A'), 'pageIndex': 0, 'value': $value } ) return $result</Xpath>
+                    <RuleType>VALUECALC_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+            </Rules>
+        </Elem>
+        <Elem name="Field_0A0001D0003AA" type="FIELD">
+            <Rules>
+                <Rule ruleId="V16880">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D0003AA/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  , $compare := (if(empty(FieldGroup_120008/Field_0A0001D0003AA/text()) or string(FieldGroup_120008/Field_0A0001D0003AA/text()) = '') then '' else number(FieldGroup_120008/Field_0A0001D0003AA/text())) return (let $check := $value return if(((empty($check) or string($check) = '') and not(empty($compare) or string($compare) = '')) or ((empty($compare) or string($compare) = '') and not(empty($check) or string($check) = '')) or ((not((empty($compare)  or string($compare) = '')) and not(empty($value) or string($value) = '')) and number( $check ) != number($compare))) then map {'path': if(FieldGroup_120008/Field_0A0001D0003AA) then fn:path(FieldGroup_120008/Field_0A0001D0003AA) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D0003AA'),'severity': 'CRITICAL','ruleId': '16880','errorCode':'M047','fieldId': 'Field_0A0001D0003AA','message': 'Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "S= Sorszámtartomány igénylés" értéket választotta, akkor csak az IGÉNYELT NYOMTATVÁNY SORSZÁM MENNYISÉGEK mezőcsoporthoz tartozó mezők tölthetőek ki. (Hibakód=M047)'} else () )) return $result</Xpath>
+                    <RuleType>VALUECALC_VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16880">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D0003AA/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  return  map { 'path': if(FieldGroup_120008/Field_0A0001D0003AA) then fn:path(FieldGroup_120008/Field_0A0001D0003AA) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D0003AA'), 'pageIndex': 0, 'value': $value } ) return $result</Xpath>
+                    <RuleType>VALUECALC_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+            </Rules>
+        </Elem>
+        <Elem name="Field_0A0001D0004AA" type="FIELD">
+            <Rules>
+                <Rule ruleId="V16881">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D0004AA/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  , $compare := (if(empty(FieldGroup_120008/Field_0A0001D0004AA/text()) or string(FieldGroup_120008/Field_0A0001D0004AA/text()) = '') then '' else number(FieldGroup_120008/Field_0A0001D0004AA/text())) return (let $check := $value return if(((empty($check) or string($check) = '') and not(empty($compare) or string($compare) = '')) or ((empty($compare) or string($compare) = '') and not(empty($check) or string($check) = '')) or ((not((empty($compare)  or string($compare) = '')) and not(empty($value) or string($value) = '')) and number( $check ) != number($compare))) then map {'path': if(FieldGroup_120008/Field_0A0001D0004AA) then fn:path(FieldGroup_120008/Field_0A0001D0004AA) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D0004AA'),'severity': 'CRITICAL','ruleId': '16881','errorCode':'M047','fieldId': 'Field_0A0001D0004AA','message': 'Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "S= Sorszámtartomány igénylés" értéket választotta, akkor csak az IGÉNYELT NYOMTATVÁNY SORSZÁM MENNYISÉGEK mezőcsoporthoz tartozó mezők tölthetőek ki. (Hibakód=M047)'} else () )) return $result</Xpath>
+                    <RuleType>VALUECALC_VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16881">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D0004AA/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  return  map { 'path': if(FieldGroup_120008/Field_0A0001D0004AA) then fn:path(FieldGroup_120008/Field_0A0001D0004AA) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D0004AA'), 'pageIndex': 0, 'value': $value } ) return $result</Xpath>
+                    <RuleType>VALUECALC_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+            </Rules>
+        </Elem>
+        <Elem name="Field_0A0001D0001AA" type="FIELD">
+            <Rules>
+                <Rule ruleId="V16878">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D0001AA/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  , $compare := (if(empty(FieldGroup_120008/Field_0A0001D0001AA/text()) or string(FieldGroup_120008/Field_0A0001D0001AA/text()) = '') then '' else number(FieldGroup_120008/Field_0A0001D0001AA/text())) return (let $check := $value return if(((empty($check) or string($check) = '') and not(empty($compare) or string($compare) = '')) or ((empty($compare) or string($compare) = '') and not(empty($check) or string($check) = '')) or ((not((empty($compare)  or string($compare) = '')) and not(empty($value) or string($value) = '')) and number( $check ) != number($compare))) then map {'path': if(FieldGroup_120008/Field_0A0001D0001AA) then fn:path(FieldGroup_120008/Field_0A0001D0001AA) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D0001AA'),'severity': 'CRITICAL','ruleId': '16878','errorCode':'M047','fieldId': 'Field_0A0001D0001AA','message': 'Amennyiben a KÉRELEM BENYÚJTÁSÁNAK CÉLJA mezőben a "S= Sorszámtartomány igénylés" értéket választotta, akkor csak az IGÉNYELT NYOMTATVÁNY SORSZÁM MENNYISÉGEK mezőcsoporthoz tartozó mezők tölthetőek ki. (Hibakód=M047)'} else () )) return $result</Xpath>
+                    <RuleType>VALUECALC_VALIDITY_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+                <Rule ruleId="16878">
+                    <Xpath>let $maxTechPageNum := xs:integer(ceiling(max((count(//Block_120001/FieldGroup_120008))))), $iterator := if(exists(//Block_120001)) then //Block_120001 else (.) , $result := $iterator ! (let $doc := .,  $chainPos := position(), $chain := ., $value := let $raw := (let $round1 := string(( (if((( lower-case(string((if(empty(FieldGroup_120008/Field_0A0001D50000A/text()) or string(FieldGroup_120008/Field_0A0001D50000A/text()) = '') then '' else FieldGroup_120008/Field_0A0001D50000A/text()))))=('at' , '' ))) then (nil) else (number(FieldGroup_120008/Field_0A0001D0001AA/text()))))) return if ($round1 castable as xs:decimal) then round(xs:decimal($round1)) else $round1 ) return  ( if(count($raw) &gt; 1) then $raw else (if(string($raw) = '0' and not((some $x in (FieldGroup_120008/Field_0A0001D50000A/text() ) satisfies not(empty($x))))) then () else $raw))  return  map { 'path': if(FieldGroup_120008/Field_0A0001D0001AA) then fn:path(FieldGroup_120008/Field_0A0001D0001AA) else concat(fn:path(//Form_SORSZIG), '/Block_120001/FieldGroup_120008/Field_0A0001D0001AA'), 'pageIndex': 0, 'value': $value } ) return $result</Xpath>
+                    <RuleType>VALUECALC_RULE</RuleType>
+                    <Severity>CRITICAL</Severity>
+                </Rule>
+            </Rules>
+        </Elem>
+        <Orders>
+            <AllFieldCalcsOrder>
+                <FieldElem>Field_0A0001D0004AA</FieldElem>
+                <FieldElem>Field_0A0001D0002AA</FieldElem>
+                <FieldElem>Field_0A0001D50001A</FieldElem>
+                <FieldElem>Field_0A0001D0003AA</FieldElem>
+                <FieldElem>Field_0A0001D50002A</FieldElem>
+                <FieldElem>Field_0A0001D0001AA</FieldElem>
+            </AllFieldCalcsOrder>
+        </Orders>
+        <Matrices>
+            <Matrix matrixId="egyseges_titulus">
+                <Row>
+                    <Col>Dr.</Col>
+                    <Col>Doktor</Col>
+                </Row>
+                <Row>
+                    <Col>Dr.Dr.</Col>
+                    <Col>Doktor Doktor</Col>
+                </Row>
+                <Row>
+                    <Col>Id.</Col>
+                    <Col>Idősb</Col>
+                </Row>
+                <Row>
+                    <Col>Id.Dr.</Col>
+                    <Col>Idősb. Doktor</Col>
+                </Row>
+                <Row>
+                    <Col>Ifj.</Col>
+                    <Col>Ifjabb</Col>
+                </Row>
+                <Row>
+                    <Col>Ifj.Dr.</Col>
+                    <Col>Ifjabb Doktor</Col>
+                </Row>
+                <Row>
+                    <Col>Özv.</Col>
+                    <Col>Özvegy</Col>
+                </Row>
+                <Row>
+                    <Col>Özv.Dr.</Col>
+                    <Col>Özvegy Doktor</Col>
+                </Row>
+                <Row>
+                    <Col>Prof.</Col>
+                    <Col>Professzor</Col>
+                </Row>
+                <Row>
+                    <Col>Dr.Pr.</Col>
+                    <Col>Doktor Professzor</Col>
+                </Row>
+                <Row>
+                    <Col>Pr.Dr.</Col>
+                    <Col>Professzor Doktor</Col>
+                </Row>
+                <Row>
+                    <Col>Dr.Habil.</Col>
+                    <Col>Habilitált Doktor</Col>
+                </Row>
+            </Matrix>
+        </Matrices>
+    </Form>
+</DocumentRules>
